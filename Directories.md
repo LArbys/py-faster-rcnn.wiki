@@ -15,12 +15,12 @@
 
 * `lib/` is the core framework python libraries to call and manage `pycaffe`.
    * `build/` nothing
-   * `datasets/` most important !!
+   * `datasets/` classes for interfacing between your development kit and and network training
    * `fast_rcnn/` default configuration script, `train.py` and `test.py` train and test your network. These two classes are called from `train_net.py` and `test_net.py`. There is a non-maximal-suppression module which helps remove overlapping bounding boxes of the same class. You can put custom test scripts here as i've done with `ub_test.py`
    * `nms` is non maximal suppression on the GPU or CPU implementation
-   * `roi_data_layer/`
-   * `rpn/`
-   * `transform/`
-   * `utils/`
-* `output/`
-* `tools/`
+   * `roi_data_layer/` functions used for training bounding box regression.
+   * `rpn/` functions for training region proposal network
+   * `transform/` transform images for compatibility with models trained with
+   * `utils/` cython related utilities
+* `output/` solver state and caffe model are stored here as training progresses
+* `tools/` contains demo scripts for viewing results one image at a time, `train_net.py` and `test_net.py` are located here

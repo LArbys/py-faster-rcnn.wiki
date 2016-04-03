@@ -14,10 +14,10 @@
    * `scripts/` contains traditional "run scripts" for calling `train_net.py` in the appropriate way. Not necessary but provides an easy way to interface with the logger (which is just `tee`)
 
 * `lib/` is the core framework python libraries to call and manage `pycaffe`.
-   * `build/`
+   * `build/` nothing
    * `datasets/` most important !!
-   * `fast_rcnn/`
-   * `nms` is non maximal suppression
+   * `fast_rcnn/` default configuration script, `train.py` and `test.py` train and test your network. These two classes are called from `train_net.py` and `test_net.py`. There is a non-maximal-suppression module which helps remove overlapping bounding boxes of the same class. You can put custom test scripts here as i've done with `ub_test.py`
+   * `nms` is non maximal suppression on the GPU or CPU implementation
    * `roi_data_layer/`
    * `rpn/`
    * `transform/`

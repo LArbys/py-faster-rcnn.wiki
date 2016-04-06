@@ -1,4 +1,4 @@
-First of interfacing FRCNN with a custom set (in the current framework) is to first create a "development kit".
+First step to interfacing FRCNN with a custom set (in the current framework) is to first create a "development kit".
 
 * Under the `data/` directory create a folder for example `data/FooDevKit` and fill it with 3 directories
   * `Annotations/` -- annotation files, one for each image containing the label, ground truth bounding box, various other information you want to have passed to your class. Your class will decide how to interpret this file. 
@@ -51,6 +51,6 @@ Now we have to create a data-specific class by inheriting from `imdb` and fillin
 * `if __name__ == '__main__'`
    * should never execute as factory is calling construction of this class
 
-OK, now lets tell the factory how to make your class. Go into `lib/datasets/factory.py` and add a few lines which fills the `__sets` dictionary with a new instantiation of your class. If you scan the first few lines you should see `for split in ['train','val','trainval']`. These names need to match the `ImageSets/Main/...` files contain your sample of images.
+OK, now lets tell the factory how to make your class. Go into `lib/datasets/factory.py` and add a few lines which fills the `__sets` dictionary with a new instantiation of your class. If you scan the first few lines you should see `for split in ['train','val','trainval']`. These names need to match the `ImageSets/Main/...` files which contain your sample of images.
 
 Next, go to the...
